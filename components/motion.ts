@@ -11,7 +11,11 @@ const jump: Go = (to, done) => {
   done();
 };
 /** Scrolls the page. SmoothScroll swaps in Lenis while it is running. */
-export const scroller: { go: Go; jump: Go } = { go: jump, jump };
+export const scroller: { go: Go; jump: Go; slide: (y: number, smooth: boolean) => void } = {
+  go: jump,
+  jump,
+  slide: (y, smooth) => window.scrollTo({ top: y, behavior: smooth ? "smooth" : "instant" }),
+};
 
 export const reducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;

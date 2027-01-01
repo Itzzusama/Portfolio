@@ -127,11 +127,15 @@ ul { list-style: none; padding: 0; }
 .btn-dark { border: 0; font: inherit; font-weight: 700; background: var(--deep); color: var(--cream); cursor: pointer; }
 .btn-dark:hover { background: var(--plum); }
 
-.page { animation: open-page 0.9s cubic-bezier(0.6, 0, 0.2, 1); }
+.page { animation: open-page 0.45s cubic-bezier(0.3, 0, 0.2, 1); }
 @keyframes open-page { from { clip-path: circle(0 at 50vw 92vh); } to { clip-path: circle(140vmax at 50vw 92vh); } }
 
 .word { display: inline-block; white-space: nowrap; margin-right: 0.24em; }
 .letter { --near: 0; display: inline-block; color: color-mix(in oklab, var(--gold) calc(var(--near) * 100%), currentcolor); }
+
+/* Cutting a ring out of a whole page is slow on phones, so there it fades in. */
+@media (pointer: coarse) { .page { animation: fade-page 0.2s ease-out; } }
+@keyframes fade-page { from { opacity: 0; } }
 
 /* 1 hero */
 .hero { height: 300vh; }
@@ -218,7 +222,7 @@ ul { list-style: none; padding: 0; }
 .apps-list { grid-column: 1; grid-row: 1; }
 .apps-phone { grid-column: 2; grid-row: 1; position: sticky; top: 0; height: 100svh; align-self: start; }
 .phone-canvas { position: absolute; inset: 0 -6vw 0 -4vw; }
-.phone-canvas canvas { width: 100%; height: 100%; display: block; }
+.phone-canvas canvas { width: 100%; height: 100%; display: block; animation: fade-page 0.4s ease-out; }
 .app { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; max-width: 620px; }
 .app-icon { width: 88px; height: 88px; border-radius: 24px; box-shadow: 0 20px 40px -16px #0009; margin-bottom: 26px; }
 .app h3 { font-size: clamp(2.7rem, 5.6vw, 5.6rem); }
@@ -251,7 +255,7 @@ ul { list-style: none; padding: 0; }
 
 /* video edits: a reel that slides sideways */
 .edits { --card: min(340px, 74vw, calc((100svh - 400px) * 0.5625)); position: relative; height: calc(100svh + (var(--n) - 1) * 62vh); background: var(--deep); }
-.edits-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 26px; padding: 28px 0 104px; contain: paint; }
+.edits-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 26px; padding: 28px 0 104px; contain: paint; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .edits-head { display: flex; align-items: end; justify-content: space-between; gap: 12px 40px; padding: 0 var(--side); }
 .edits-head h2 { font-size: clamp(2.6rem, 6vw, 5.6rem); }
 .edits-head p { max-width: 25em; font-size: 0.9em; color: var(--lavender); }
@@ -372,6 +376,7 @@ ul { list-style: none; padding: 0; }
   .dock { --w: clamp(54px, 17.4vw, 78px); gap: 7px; }
   .dock-bar > a { font-size: clamp(0.66rem, 2.9vw, 0.76rem); }
   .dock-wa { width: clamp(50px, 14.5vw, 58px); }
+  .wall-grid { width: max(150vw, 140svh); margin-left: calc(max(150vw, 140svh) / -2); }
   .about { padding-top: 18vh; }
   .about-row { grid-template-columns: 1fr; margin-top: 12vh; }
   .about-facts > div { grid-template-columns: 1fr; padding: 14px 0; }
@@ -438,7 +443,7 @@ ul { list-style: none; padding: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .hero, .site, .live, .edits { height: auto; }
-  .edits-pin { position: relative; height: auto; }
+  .edits-pin { position: relative; height: auto; touch-action: auto; }
   .edit-strip { width: auto; overflow-x: auto; padding: 4px var(--side); }
   .edit button { opacity: 1; }
   .edits-bar { display: none; }

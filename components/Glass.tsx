@@ -40,7 +40,7 @@ function lens(w: number, h: number, radius: number, bezel: number) {
 /**
  * A pane that bends what is behind it, like Apple's glass.
  * `plain` switches the bending off, which costs nothing to draw.
- * Only Chromium can bend a backdrop; other browsers get the CSS blur from the class.
+ * Only Chromium can bend a backdrop; phones and other browsers get the CSS blur from the class.
  */
 export function Glass({ className = "", style, bezel, bend, blur, plain, ref }: Props) {
   const id = `glass${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
@@ -48,7 +48,8 @@ export function Glass({ className = "", style, bezel, bend, blur, plain, ref }: 
   const [map, setMap] = useState<{ w: number; h: number; src: string } | null>(null);
 
   useEffect(() => {
-    if (!("userAgentData" in navigator)) return;
+    // Bending the backdrop is redrawn on every scrolled frame, which is too much for a phone.
+    if (!("userAgentData" in navigator) || matchMedia("(pointer: coarse)").matches) return;
     const el = own.current!;
     const draw = () => {
       const w = Math.round(el.offsetWidth);

@@ -22,7 +22,7 @@ Type: Plus Jakarta Sans, the same face as the branding video. Headlines 700 with
 
 ## Navigation
 
-The logo sits at the top. The menu is a glass dock that stays at the bottom of every page: Home, Portfolio, About, Contact and a round WhatsApp button. The glass bends what is behind it (Chrome, Edge) or frosts it (Safari, Firefox), and its text turns dark over pale sections. A glass lens marks the current item. Press and slide it to change page.
+The logo sits at the top. The menu is a glass dock that stays at the bottom of every page: Home, Portfolio, About, Contact and a round WhatsApp button. The glass bends what is behind it (Chrome, Edge) or frosts it (phones, Safari, Firefox), and its text turns dark over pale sections. A glass lens marks the current item. Press and slide it to change page.
 
 ## Home
 
@@ -42,9 +42,9 @@ The logo sits at the top. The menu is a glass dock that stays at the bottom of e
 
 All nine apps on the 3D phone, three websites that grow from small to full size, a reel of nine videos, then the full list with store links.
 
-The reel slides sideways as you scroll. The edit in the middle plays without sound, and pressing it opens a player with sound. The first two are the services videos, which open in 16:9 on a computer. The rest are labelled as samples because they use film clips.
+The reel slides sideways as you scroll, swipe or drag it. The edit in the middle plays a light 10 second preview without sound, and pressing it opens a player with sound. The first two are the services videos, which open in 16:9 on a computer. The rest are labelled as samples because they use film clips.
 
-Pages open like a ring growing from the dock.
+Pages open like a ring growing from the dock. On phones they fade in, because the ring is slow there.
 
 ## WhatsApp
 
@@ -68,5 +68,5 @@ Next.js (App Router, TypeScript), GSAP ScrollTrigger, Lenis, Three.js, Matter.js
 - Your photo: put it in `public/` and set `photo` in `data/content.ts`
 - Which apps are on the home page: `featured` in `data/content.ts`
 - Colours and type: `app/globals.css`
-- Video edits: `edits` in `data/content.ts`, files in `public/edits`
+- Video edits: `edits` in `data/content.ts`, files in `public/edits`, with a small silent copy in `public/edits/preview`
 - Images: `public/screens`, `public/icons`, `public/sites`

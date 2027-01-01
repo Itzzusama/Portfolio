@@ -17,21 +17,22 @@ const items = [
 
 /** The logo sits at the top of the page. The menu is the glass dock, always at the bottom. */
 export function Nav() {
-  const path = usePathname();
+  // The live build adds a slash at the end ("/portfolio/"), the local one does not.
+  const path = usePathname().replace(/(.)\/$/, "$1");
   const [section, setSection] = useState("");
 
   useEffect(() => {
-    const read = () => {
-      const mid = innerHeight * 0.6;
-      const inside = (id: string) => {
-        const r = document.getElementById(id)?.getBoundingClientRect();
-        return !!r && r.top < mid && r.bottom > mid;
-      };
-      setSection(inside("contact") ? "contact" : inside("about") ? "about" : "");
-    };
-    read();
-    addEventListener("scroll", read, { passive: true });
-    return () => removeEventListener("scroll", read);
+    // The browser reports when a section crosses a line 60% down the screen, so scrolling itself costs nothing.
+    const inside = new Set<string>();
+    const watch = new IntersectionObserver((list) => {
+      list.forEach((e) => (e.isIntersecting ? inside.add(e.target.id) : inside.delete(e.target.id)));
+      setSection(inside.has("contact") ? "contact" : inside.has("about") ? "about" : "");
+    }, { rootMargin: "-60% 0px -39% 0px" });
+    ["about", "contact"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) watch.observe(el);
+    });
+    return () => watch.disconnect();
   }, [path]);
 
   const active = section === "contact" ? 3 : section === "about" ? 2 : path === "/portfolio" ? 1 : 0;

@@ -20,21 +20,13 @@ export function Dock({ items, active, path }: { items: Item[]; active: number; p
   const [pale, setPale] = useState(false);
 
   useEffect(() => {
-    const look = () => {
-      const y = innerHeight - 50;
-      setPale([...document.querySelectorAll(PALE)].some((s) => {
-        const r = s.getBoundingClientRect();
-        return r.top < y && r.bottom > y;
-      }));
-    };
-    const first = requestAnimationFrame(look);
-    addEventListener("scroll", look, { passive: true });
-    addEventListener("resize", look);
-    return () => {
-      cancelAnimationFrame(first);
-      removeEventListener("scroll", look);
-      removeEventListener("resize", look);
-    };
+    const over = new Set<Element>();
+    const watch = new IntersectionObserver((list) => {
+      list.forEach((e) => (e.isIntersecting ? over.add(e.target) : over.delete(e.target)));
+      setPale(over.size > 0);
+    }, { rootMargin: "-93% 0px -6% 0px" }); // a thin line behind the dock
+    document.querySelectorAll(PALE).forEach((s) => watch.observe(s));
+    return () => watch.disconnect();
   }, [path]);
 
   // On this page the scroll itself says when it is done, because it passes other sections on the way.
@@ -58,7 +50,7 @@ export function Dock({ items, active, path }: { items: Item[]; active: number; p
     if (!here) return;
     e.preventDefault();
     e.nativeEvent.stopImmediatePropagation(); // Lenis also listens for hash links
-    history.replaceState(history.state, "", hash ? `${path}#${hash}` : path);
+    history.replaceState(history.state, "", hash ? `${location.pathname}#${hash}` : location.pathname);
     scroller.go(hash ? `#${hash}` : 0, () => setChosen(null));
   };
 

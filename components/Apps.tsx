@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { App } from "@/data/content";
 import { gsap, ScrollTrigger, useGSAP } from "./motion";
 import { StoreLinks } from "./StoreLinks";
@@ -12,7 +12,24 @@ const PhoneStage = dynamic(loadPhone, { ssr: false });
 
 export function Apps({ list }: { list: App[] }) {
   const root = useRef<HTMLElement>(null);
-  useEffect(() => { loadPhone(); }, []);
+  const [stage, setStage] = useState(false);
+
+  // Building the 3D phone is heavy, so it waits until the page has opened and the phone is close.
+  useEffect(() => {
+    let timer = 0;
+    const preload = window.setTimeout(loadPhone, 1500);
+    const watch = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      watch.disconnect();
+      timer = window.setTimeout(() => setStage(true), 320);
+    }, { rootMargin: "100% 0px" });
+    watch.observe(root.current!);
+    return () => {
+      clearTimeout(preload);
+      clearTimeout(timer);
+      watch.disconnect();
+    };
+  }, []);
 
   useGSAP(
     () => {
@@ -40,7 +57,7 @@ export function Apps({ list }: { list: App[] }) {
   return (
     <section className="apps" id="apps" ref={root} style={{ backgroundColor: list[0].color }}>
       <h2 className="sr">Apps</h2>
-      <div className="apps-phone"><PhoneStage list={list} /></div>
+      <div className="apps-phone">{stage && <PhoneStage list={list} />}</div>
       <div className="apps-list">
         {list.map((app) => (
           <article className="app" key={app.id}>

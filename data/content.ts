@@ -195,7 +195,7 @@ export const moreProjects = [
   "Sayf", "Carebone", "ViteSpeedy", "Pedometer", "Dream Plastic Surgery",
 ];
 
-/** Videos. Each id has a video and a cover in public/edits: id.mp4 and id.webp. With wide, there is also id-wide.mp4 for computers. */
+/** Videos. Each id has a video and a cover in public/edits: id.mp4 and id.webp. The reel plays a small silent copy, preview/id.mp4. With wide, there is also id-wide.mp4 for computers. */
 export const edits: { id: string; name: string; style: string; wide?: boolean }[] = [
   { id: "apps-and-web", name: "Apps and websites", style: "My React Native and web services", wide: true },
   { id: "video-editing", name: "Video editing", style: "My editing and motion services", wide: true },

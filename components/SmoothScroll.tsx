@@ -12,6 +12,8 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
     if (reducedMotion()) return;
     const lenis = new Lenis({ lerp: 0.2, anchors: true });
     scroller.go = (to, done) => lenis.scrollTo(to, { onComplete: done });
+    const plain = scroller.slide;
+    scroller.slide = (y, smooth) => lenis.scrollTo(y, smooth ? { duration: 0.45, easing: (t) => 1 - (1 - t) ** 3 } : { immediate: true });
     const tick = (time: number) => lenis.raf(time * 1000);
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add(tick);
@@ -19,6 +21,7 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
     document.fonts.ready.then(() => ScrollTrigger.refresh());
     return () => {
       scroller.go = scroller.jump;
+      scroller.slide = plain;
       gsap.ticker.remove(tick);
       lenis.destroy();
     };
