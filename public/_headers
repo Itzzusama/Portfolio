@@ -1,0 +1,8 @@
+/icons/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/screens/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/sites/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/edits/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000

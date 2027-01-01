@@ -1,0 +1,40 @@
+name: Deploy portfolio to Cloudflare Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: portfolio-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: npm ci
+      - name: Build static portfolio
+        env:
+          CLOUDFLARE_STATIC_EXPORT: "1"
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: npm run build
+      - name: Validate public output
+        run: |
+          test -f out/index.html
+          test -f out/portfolio/index.html
+          if find out -type f -size +25M -print | grep -q .; then echo 'An asset exceeds Cloudflare Pages file size limit'; exit 1; fi
+          if find out -type f \( -name '.env*' -o -name '*.pem' -o -name '*.key' -o -name '*.p8' \) -print | grep -q .; then echo 'Unexpected sensitive file in deployment output'; exit 1; fi
+      - name: Deploy existing Cloudflare Pages project
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy out --project-name=usama-aman-portfolio --branch=main

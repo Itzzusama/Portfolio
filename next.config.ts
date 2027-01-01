@@ -1,6 +1,13 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
+const cloudflareStatic = process.env.CLOUDFLARE_STATIC_EXPORT === "1";
+
+const nextConfig: NextConfig = cloudflareStatic ? {
+  output: "export",
+  trailingSlash: true,
+  images: { unoptimized: true },
+  devIndicators: false,
+} : {
   devIndicators: false,
   images: { minimumCacheTTL: 60 * 60 * 24 * 30 },
   // Returning visitors reuse the pictures they already have.
